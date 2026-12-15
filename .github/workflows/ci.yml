@@ -1,0 +1,31 @@
+# Controles automatiques lances a chaque pull request et a chaque merge sur main.
+# Ils ne modifient rien : ils lisent le depot et echouent si une regle n'est pas respectee.
+name: Controles
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Bonne pratique en production : epingler l'action sur un SHA de commit plutot que @v4
+      - uses: actions/checkout@v4
+
+      - name: Structure, fichiers interdits, coherence fiche/scripts, secrets
+        shell: pwsh
+        run: ./tools/Test-Repository.ps1
+
+      - name: PSScriptAnalyzer (erreurs bloquantes uniquement)
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $results = Invoke-ScriptAnalyzer -Path . -Recurse -Severity Error
+          $results | Format-Table RuleName, ScriptName, Line, Message -AutoSize
+          if ($results) { throw "$(@($results).Count) erreur(s) PSScriptAnalyzer" }
