@@ -1,0 +1,24 @@
+# Installeurs et packages : jamais dans Git (ils restent sur le partage)
+*.exe
+*.msi
+*.msp
+*.mst
+*.msix
+*.appx
+*.intunewin
+*.zip
+*.7z
+*.cab
+*.iso
+*.wim
+*.dll
+
+# Cles et certificats prives
+*.key
+*.pfx
+*.pem
+
+# Divers
+Thumbs.db
+*.log
+_publish/
