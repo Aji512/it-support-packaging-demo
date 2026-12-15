@@ -1,0 +1,12 @@
+{
+  "name": "7-Zip",
+  "publisher": "Igor Pavlov",
+  "version": "24.09",
+  "installer": {
+    "file": "7z2409-x64.msi",
+    "sha256": "A_REMPLIR_PAR_PUBLISH_PACKAGE",
+    "source_url": "https://www.7-zip.org/download.html"
+  },
+  "target": "intune",
+  "ticket": "D0000000"
+}
