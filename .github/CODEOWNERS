@@ -1,0 +1,11 @@
+# Qui doit relire les changements.
+# La derniere regle qui correspond a un fichier l'emporte : la regle par defaut vient en premier.
+# Remplace TON-PSEUDO par ton nom d'utilisateur GitHub (et celui d'un collegue pour tester une vraie relecture).
+
+# Par defaut : tout le depot
+*                    @TON-PSEUDO
+
+# Chemins sensibles (impact sur tout le parc) : relecture par les admins
+/intune/             @TON-PSEUDO
+/.github/            @TON-PSEUDO
+/tools/              @TON-PSEUDO
