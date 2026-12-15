@@ -4,7 +4,7 @@
 #>
 $ErrorActionPreference = 'Stop'
 
-$msi = Join-Path $PSScriptRoot '7z2409-x64.msi'
+$msi = Join-Path $PSScriptRoot '7z2410-x64.msi'
 $logDir = Join-Path $env:ProgramData 'IntuneDemo\Logs'
 New-Item -ItemType Directory -Path $logDir -Force | Out-Null
 $log = Join-Path $logDir '7zip-install.log'
